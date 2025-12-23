@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon compte OrangeMoney</title>
+<style>
+:root {
+  --orange: #ff6600;
+  --bg: #f7f8fa;
+  --text: #222;
+  --border: #e0e0e0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  padding: 12px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo-left { height: 34px; width: auto; object-fit: contain; }
+.header h1 { font-size: 15px; font-weight: 600; color: var(--orange); margin: 0; text-align: center; flex: 1; }
+.header-icons { display: flex; align-items: center; gap: 12px; }
+.header-icons img { height: 26px; width: auto; object-fit: contain; cursor: pointer; }
+
+/* SOLDE */
+.balance { text-align: center; margin: 25px 0 10px; }
+.balance h2 { margin: 5px 0; font-weight: 600; }
+#solde { font-size: 2.2em; font-weight: 700; color: var(--orange); margin-top: 10px; }
+.toggle { background: none; border: none; color: var(--orange); font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; justify-content: center; font-size: 0.9em; }
+.toggle img { width: 18px; height: 18px; }
+
+/* ACTIONS */
+.actions { display: flex; justify-content: space-around; flex-wrap: wrap; margin: 20px auto; max-width: 420px; }
+.actions button { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 10px; width: 100px; height: 90px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: transform 0.2s; }
+.actions button:hover { transform: scale(1.05); }
+.actions img { width: 45px; height: 45px; display: block; margin: 0 auto 5px; }
+
+/* GRIDS */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px; }
+.grid img { width: 70%; display: block; margin: auto; background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+/* HISTORIQUE */
+.history { margin: 20px; }
+.history h3 { color: var(--orange); margin-bottom: 8px; }
+.history ul { list-style: none; padding: 0; }
+.history li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding: 8px 0; font-size: 0.9em; }
+.amount.plus { color: green; }
+.amount.minus { color: red; }
+
+/* POPUP */
+.popup { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 2000; }
+.popup-content { background: #fff; padding: 20px; border-radius: 14px; width: 85%; max-width: 380px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.popup-content h3 { color: var(--orange); }
+.popup-content input { width: 85%; padding: 10px; margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; font-size: 1em; }
+.popup-content button { background: var(--orange); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+.loader { border: 3px solid #f3f3f3; border-top: 3px solid var(--orange); border-radius: 50%; width: 35px; height: 35px; margin: 15px auto; animation: spin 1s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* FOOTER */
+nav {
+  position: fixed; bottom: 0; left: 0; width: 100%;
+  background: #fff; display: flex; justify-content: space-around;
+  padding: 14px 0; box-shadow: 0 -1px 6px rgba(0,0,0,0.1); z-index: 100;
+}
+nav img { width: 34px; height: 34px; }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <img src="https://i.postimg.cc/vBvKQXMn/BC43ABD3-5D74-4E55-B610-DD81375E0E06.png" class="logo-left">
+  <h1>Mon compte OrangeMoney</h1>
+  <div class="header-icons">
+    <img src="https://i.postimg.cc/T3Y4TB3L/0FFA6884-D2B8-47C9-BD0D-AC330415B43C.png">
+    <img src="https://i.postimg.cc/sfbjQ9hc/84D59D87-224E-4691-8690-AB4CA22E8A27.png">
+  </div>
+</div>
+
+<!-- SOLDE -->
+<section class="balance">
+  <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+    <img src="https://i.postimg.cc/J4GSV9YR/16D1B15A-2182-4752-895D-1C89FC00BA24.png" 
+         alt="logo solde principal" 
+         style="width:28px;height:28px;object-fit:contain;">
+    <h2 style="margin:0;font-weight:600;">Solde disponible</h2>
+  </div>
+
+  <p id="solde">500,000 FCFA</p>
+
+  <button class="toggle" onclick="toggleSolde()">
+    <img src="https://i.postimg.cc/3Jhgj7gP/1415CF40-09D6-400C-BFF6-396DC15D88DC.png" 
+         alt="œil orange">
+    <span id="toggleText">Cacher le solde</span>
+  </button>
+</section>
+
+<!-- ACTIONS -->
+<section class="actions">
+  <button onclick="openPopup('depot')"><img src="https://i.postimg.cc/0QD6X8h1/DAE98B5C-7CF5-4F61-B7D5-5D5DD0695487.png"></button>
+  <button onclick="openPopup('retrait')"><img src="https://i.postimg.cc/3JcKGsbV/0C9F5E0E-4BF8-4349-85D7-8FC96A68C654.png"></button>
+  <button onclick="openPopup('transfert')"><img src="https://i.postimg.cc/zXLssV03/452DC1A7-D08B-41DA-B9AC-3CCD677B82C8.png"></button>
+</section>
+
+<!-- SERVICES -->
+<div class="grid">
+  <img src="https://i.postimg.cc/NfRdYpxz/75D24B19-3BB2-49BB-A0FC-706789F5C41B.png">
+  <img src="https://i.postimg.cc/3Jhgj7gP/1415CF40-09D6-400C-BFF6-396DC15D88DC.png">
+  <img src="https://i.postimg.cc/43H7kF6t/10B71C4D-B3E0-44DE-B260-24FEB621EE03.png">
+  <img src="https://i.postimg.cc/SsqyTZDy/BDC3D0F0-270E-4BE2-BEFB-6802925181B0.png">
+</div>
+
+<!-- PARTENAIRES -->
+<div class="grid">
+  <img src="https://i.postimg.cc/gjjbQ1Rd/BDC3D0F0-270E-4BE2-BEFB-6802925181B0.png">
+  <img src="https://i.postimg.cc/3J0PGXFb/8433835C-7C1D-4A5A-9C29-1619240D0422.png">
+  <img src="https://i.postimg.cc/KjThmBqZ/249F4382-9CFD-4135-9452-1205BDABDF6D.png">
+  <img src="https://i.postimg.cc/KjThmBqZ/249F4382-9CFD-4135-9452-1205BDABDF6D.png">
+</div>
+
+<!-- VOIR PLUS -->
+<div style="text-align:right;margin:10px 20px;">
+  <span style="color:#ff6600;font-weight:600;cursor:pointer;" onclick="scrollToHistory()">Voir plus →</span>
+</div>
+
+<!-- HISTORIQUE -->
+<div class="history">
+  <h3>Historique</h3>
+  <ul id="historyList"></ul>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <h3 id="popupTitle">Action</h3>
+    <input id="nom" placeholder="Nom du destinataire">
+    <input id="numero" placeholder="Numéro Orange Money">
+    <input id="montant" type="number" placeholder="Montant (FCFA)">
+    <button onclick="validerOperation()">Valider</button>
+    <div id="loader" class="loader" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<nav>
+  <img src="https://i.postimg.cc/25HxStMx/D152CC78-7C1C-4916-BB02-6A648F2A408A.png">
+  <img src="https://i.postimg.cc/ZRx4NrPW/3656D33A-C797-4C16-A560-05A0193780B3.png">
+  <img src="https://i.postimg.cc/KYQ0gjkK/EAA3CFC8-7062-47A5-9B12-17B87E2547A9.png">
+</nav>
+
+<script>
+let solde = parseFloat(localStorage.getItem('solde')||500000);
+let historique = JSON.parse(localStorage.getItem('historique')||'[]');
+let afficher = true, action=null;
+
+function update(){document.getElementById('solde').textContent=afficher?solde.toLocaleString('fr-FR')+' FCFA':'•••••• FCFA';render();}
+function toggleSolde(){afficher=!afficher;document.getElementById('toggleText').textContent=afficher?'Cacher le solde':'Afficher le solde';update();}
+function openPopup(a){action=a;document.getElementById('popup').style.display='flex';document.getElementById('popupTitle').textContent=a;}
+function validerOperation(){
+  const m=parseFloat(montant.value), n=numero.value, nm=nom.value.trim();
+  if(!m||m<=0)return alert("Montant invalide");
+  if((action!='depot')&&(n.length<8||!nm))return alert("Nom ou numéro invalide");
+  document.getElementById('loader').style.display='block';
+  setTimeout(()=>{document.getElementById('loader').style.display='none';process(m,n,nm);alert(" Paiement validé avec succès");popup.style.display='none';montant.value='';numero.value='';nom.value='';},2000);
+}
+function process(m,n,nm){
+  let f=0;if(action!='depot')f=m*0.02;
+  if(action=='depot')solde+=m;else{if(solde<m+f)return alert('Solde insuffisant'),0;solde-=m+f;}
+  historique.push({date:new Date().toLocaleString(),type:action,nom:nm,numero:n,montant:m});
+  localStorage.setItem('solde',solde);localStorage.setItem('historique',JSON.stringify(historique));update();
+}
+function render(){historyList.innerHTML=historique.slice().reverse().map(t=>`<li><span>${t.date} • ${t.type} à ${t.nom||'---'} (${t.numero||''})</span><span class="amount ${t.type=='depot'?'plus':'minus'}">${t.type=='depot'?'+':'-'}${t.montant.toLocaleString('fr-FR')} FCFA</span></li>`).join('');}
+function scrollToHistory(){document.querySelector('.history').scrollIntoView({behavior:'smooth'});}
+update();
+</script>
+
+</body>
+</html>
